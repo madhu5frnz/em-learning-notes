@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Short notes, worked examples and quizzes on the electrical and mechanical side of lift irrigation pumping stations.">
+<title>E&amp;M learning notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#555b60,#a6b3ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2a33);--rule:light-dark(#cfd8dc,#2c3d47);--ok:light-dark(#1d7a3e,#6fd393);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px);max-width:14em}
+h2{font-size:clamp(24px,3.6vw,32px)}
+h3{font-size:20px}
+a{color:var(--slate)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-top:18px}
+header{border-bottom:1px solid var(--rule);padding-bottom:24px}
+header p{color:var(--mute);max-width:40em;margin:12px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
+.figs div{border-top:3px solid var(--ink);padding-top:6px;min-width:120px}
+.figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:36px;line-height:1}
+.figs span{font-size:14px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.askbox{background:var(--panel);padding:20px}
+.askbox h2{font-size:24px}
+.askbox p{margin:8px 0 14px;color:var(--mute);font-size:15px}
+label.lb{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.status{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.4em}
+.chain svg{width:100%;height:auto;display:block}
+.chain .node{cursor:pointer}
+.chain .node rect{fill:var(--panel);stroke:var(--rule)}
+.chain .node:hover rect,.chain .node:focus rect{stroke:var(--slate);stroke-width:2}
+.chain text{fill:var(--ink);font:600 15px Inter,system-ui,sans-serif}
+.chain text.s{fill:var(--mute);font-weight:400;font-size:13px}
+.chain .ic{stroke:var(--slate);fill:none;stroke-width:2}
+.chain .w{stroke:var(--slate);stroke-width:3;fill:none}
+.chain .ar{stroke:var(--mute);stroke-width:1.5}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px}
+.chips button{flex:none;background:transparent;color:var(--ink);border:1px solid var(--rule);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 28px;padding:6px 0 30px}
+.card{border-top:1px solid var(--rule);padding:14px 0 16px;display:flex;flex-direction:column;gap:6px}
+.card a{color:var(--ink);text-decoration:none}
+.card a:hover h3{text-decoration:underline}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.meta .g{color:var(--slate);font-weight:600}
+.badge{font-size:13px;font-weight:600}
+.badge.good{color:var(--ok)}.badge.low{color:var(--red)}
+.new{color:var(--red);font-weight:600}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+#view{padding:20px 0 40px}
+#view .back{display:inline-block;margin-bottom:14px;font-weight:600;min-height:44px;line-height:44px}
+.vhead{border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+.vhead h2{font-size:clamp(28px,4.5vw,42px);max-width:20em;margin-top:6px}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.notes{margin:0;padding-left:20px}
+.notes li{margin-bottom:10px;max-width:42em}
+.ex{background:var(--panel);padding:16px 18px;border-left:4px solid var(--slate)}
+.ex h3{font-size:18px;margin-bottom:8px}
+.ex ol{margin:0;padding-left:20px}.ex li{margin-bottom:6px}
+.src{font-size:14px;color:var(--mute);margin:12px 0 0}
+.chk{font-size:14px;margin:10px 0 0;padding:8px 10px;border:1px solid var(--red)}
+.quiz{margin-top:30px;border-top:3px solid var(--ink);padding-top:14px}
+fieldset{border:0;border-bottom:1px solid var(--rule);margin:0;padding:14px 0}
+legend{font-weight:600;padding:0;margin-bottom:8px;max-width:40em}
+.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 6px;cursor:pointer}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.opt.right{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.why{font-size:14px;color:var(--mute);margin:6px 0 0 6px}
+.score{font-family:"Source Serif 4",Georgia,serif;font-size:28px;margin:14px 0 0}
+.doubt{margin-top:30px;background:var(--panel);padding:18px}
+.ans{white-space:pre-wrap;margin-top:12px;font-size:15px}
+.past{margin:14px 0 0;padding:0;list-style:none}
+.past li{border-top:1px solid var(--rule);padding:10px 0;font-size:15px}
+.past b{display:block}
+.past span{white-space:pre-wrap;color:var(--mute)}
+section.log{border-top:3px solid var(--ink);padding:18px 0 30px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.grow{background:var(--panel);padding:18px;margin:10px 0 40px}
+.grow ol{margin:8px 0 0;padding-left:20px}
+.hide{display:none!important}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="tab">4 LIS · E&amp;M</span>
+<h1 style="margin-top:14px">Learn the E&amp;M side of your lift schemes</h1>
+<p>Short notes, a worked example and a quiz for each topic on the electrical and mechanical side of lift irrigation schemes. Your quiz scores are kept in this browser only.</p>
+<div class="figs">
+<div><b id="fTopics">16</b><span>topics</span></div>
+<div><b id="fDone">0</b><span>quizzes taken</span></div>
+<div><b id="fAvg">–</b><span>average best score</span></div>
+</div>
+</header>
+
+<div id="home">
+<section class="hero">
+<div class="askbox">
+<h2>How to use these notes</h2>
+<p>Tap a stage in the chain to see its topics, or pick an area below. Each topic has short notes, a worked example and a 6-question quiz.</p>
+<p>Your best score for each quiz is saved in this browser. It is not sent anywhere.</p>
+<div class="row"><button type="button" id="resetScores" class="alt">Clear my scores</button></div>
+<div class="status" id="askStatus" aria-live="polite"></div>
+</div>
+<div class="chain" aria-label="Power-to-water chain of a lift scheme. Tap a stage to see its topics.">
+<svg viewBox="0 0 400 430" role="img" aria-labelledby="chT">
+<title id="chT">From grid to delivery cistern</title>
+<g class="node" data-g="Power supply" tabindex="0" role="button">
+<rect x="8" y="6" width="384" height="52" rx="4"/>
+<path class="ic" d="M30 50 L40 14 L50 50 M33 38 H47 M35 28 H45"/>
+<text x="68" y="28">Grid supply</text><text class="s" x="68" y="47">132 or 33 kV, CMD, tariff</text></g>
+<line class="ar" x1="200" y1="58" x2="200" y2="66"/>
+<g class="node" data-g="Power supply" tabindex="0" role="button">
+<rect x="8" y="66" width="384" height="52" rx="4"/>
+<path class="ic" d="M26 92 q6 -10 12 0 t12 0 t12 0"/>
+<text x="68" y="88">Line</text><text class="s" x="68" y="107">losses, voltage dip, PF</text></g>
+<line class="ar" x1="200" y1="118" x2="200" y2="126"/>
+<g class="node" data-g="Transformers" tabindex="0" role="button">
+<rect x="8" y="126" width="384" height="52" rx="4"/>
+<circle class="ic" cx="36" cy="152" r="10"/><circle class="ic" cx="48" cy="152" r="10"/>
+<text x="68" y="148">Transformers</text><text class="s" x="68" y="167">PTR and UAT, Z%, tests, WTI</text></g>
+<line class="ar" x1="200" y1="178" x2="200" y2="186"/>
+<g class="node" data-g="Protection" tabindex="0" role="button">
+<rect x="8" y="186" width="384" height="52" rx="4"/>
+<rect class="ic" x="28" y="198" width="26" height="28"/><path class="ic" d="M33 206 H49 M33 212 H49 M33 218 H43"/>
+<text x="68" y="208">11 kV board and relays</text><text class="s" x="68" y="227">VCBs, ANSI protections</text></g>
+<line class="ar" x1="200" y1="238" x2="200" y2="246"/>
+<g class="node" data-g="Motors" tabindex="0" role="button">
+<rect x="8" y="246" width="384" height="52" rx="4"/>
+<circle class="ic" cx="41" cy="272" r="14"/><path class="ic" d="M35 279 V266 L41 274 L47 266 V279"/>
+<text x="68" y="268">Starter and motor</text><text class="s" x="68" y="287">FCMA start, synchronous motor</text></g>
+<line class="ar" x1="200" y1="298" x2="200" y2="306"/>
+<g class="node" data-g="Pumps" tabindex="0" role="button">
+<rect x="8" y="306" width="384" height="52" rx="4"/>
+<path class="ic" d="M41 312 V340 M33 340 H49 L45 350 H37 Z"/><path class="w" d="M26 354 q7 -4 15 0 t15 0"/>
+<text x="68" y="328">VT pump in the sump</text><text class="s" x="68" y="347">shop test, NPSH, rating</text></g>
+<line class="ar" x1="200" y1="358" x2="200" y2="366"/>
+<g class="node" data-g="Hydraulics" tabindex="0" role="button">
+<rect x="8" y="366" width="384" height="56" rx="4"/>
+<path class="w" d="M24 410 L44 394 L58 380"/>
+<text x="68" y="390">Rising main to cistern</text><text class="s" x="68" y="409">surge, air vessels, thickness</text></g>
+</svg>
+</div>
+</section>
+
+<div class="chips" id="chips" role="toolbar" aria-label="Filter topics"></div>
+<div class="grid" id="list"></div>
+
+<section class="log">
+<h2>Topics added</h2>
+<div class="scroll"><table class="stack" id="logT"><thead><tr><th>Date</th><th>Topic</th><th>Area</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="grow">
+<h2 style="font-size:24px">About these notes</h2>
+<p>Study notes kept by a working E&amp;M engineer. Check code and clause numbers against the current editions of the standards before quoting them.</p>
+</section>
+</div>
+
+<div id="view" class="hide"></div>
+</div>
+
+<script src="topics.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GROUPS=["Transformers","Motors","Pumps","Power supply","Protection","Hydraulics","Cranes"];
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' '+MON[+m[2]-1]+' '+m[1]:''};
+let extra=[],asks=[],filter='All';
+let scores={};try{scores=JSON.parse(localStorage.getItem('em-scores')||'{}')||{}}catch(e){}
+const all=()=>[...TOPICS,...extra];
+const find=id=>all().find(t=>t.id===id);
+
+function stats(){
+  $('#fTopics').textContent=all().length;
+  const ks=Object.keys(scores).filter(k=>find(k));
+  $('#fDone').textContent=ks.length;
+  if(ks.length){const avg=ks.reduce((s,k)=>s+scores[k].best/(scores[k].of||6),0)/ks.length;$('#fAvg').textContent=Math.round(avg*100)+'%'}
+  else $('#fAvg').textContent='–';
+}
+function badge(t){
+  const s=scores[t.id];
+  if(!s)return '<span class="badge">Not tried</span>';
+  const of=s.of||t.quiz.length,p=s.best/of;
+  return `<span class="badge ${p>=0.67?'good':'low'}">Best ${s.best}/${of}</span>`;
+}
+function renderChips(){
+  $('#chips').innerHTML=['All',...GROUPS].map(g=>`<button type="button" aria-pressed="${g===filter}" data-f="${esc(g)}">${esc(g)}</button>`).join('');
+}
+function renderList(){
+  const ts=all().filter(t=>filter==='All'||t.group===filter);
+  $('#list').innerHTML=ts.map(t=>`<article class="card"><div class="meta"><span class="g">${esc(t.group)}</span>${badge(t)}</div><a href="#t-${esc(t.id)}"><h3>${esc(t.title)}</h3></a>${t.why?`<p>${esc(t.why)}</p>`:''}</article>`).join('')||'<p>No topics here yet.</p>';
+  const rows=all().slice().sort((a,b)=>(b.added||'').localeCompare(a.added||''));
+  $('#logT tbody').innerHTML=rows.map(t=>`<tr><td>${esc(fmt(t.added))}</td><td><a href="#t-${esc(t.id)}">${esc(t.title)}</a></td><td>${esc(t.group)}</td></tr>`).join('');
+  stats();
+}
+function notesHTML(t){return t.notes.map(n=>`<li>${t.gen?esc(n):n}</li>`).join('')}
+function renderView(t){
+  const ex=t.example||{};
+    $('#view').innerHTML=`<a class="back" href="#">← All topics</a>
+<div class="vhead"><div class="meta"><span class="g">${esc(t.group)}</span><span>Added ${esc(fmt(t.added))}</span>${badge(t)}</div><h2>${esc(t.title)}</h2>${t.why?`<p class="src">${esc(t.why)}</p>`:''}</div>
+<div class="vgrid"><div><ul class="notes">${notesHTML(t)}</ul></div>
+<div>${ex.lines&&ex.lines.length?`<div class="ex"><h3>${esc(ex.title||'Worked example')}</h3><ol>${ex.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ol></div>`:''}
+${t.records?`<p class="src">${esc(t.records)}</p>`:''}${t.check?`<p class="chk"><b>Not sure:</b> ${esc(t.check)}</p>`:''}</div></div>
+<form class="quiz" id="quiz"><h2>Quiz: ${t.quiz.length} questions</h2>
+${t.quiz.map((q,i)=>`<fieldset id="f${i}"><legend>${i+1}. ${esc(q.q)}</legend>${q.o.map((o,j)=>`<label class="opt" id="l${i}_${j}"><input type="radio" name="q${i}" id="q${i}_${j}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<p class="why hide" id="w${i}"></p></fieldset>`).join('')}
+<div class="row"><button type="submit">Check answers</button><button type="button" class="alt" id="retry">Try again</button></div>
+<p class="score" id="score" aria-live="polite"></p></form>`;
+  $('#quiz').addEventListener('submit',e=>{e.preventDefault();check(t)});
+  $('#retry').addEventListener('click',()=>{$('#quiz').reset();document.querySelectorAll('.opt').forEach(l=>l.classList.remove('right','wrong'));document.querySelectorAll('.why').forEach(w=>w.classList.add('hide'));$('#score').textContent=''});
+}
+function check(t){
+  let n=0,answered=0;
+  t.quiz.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name=q${i}]:checked`);const v=sel?+sel.value:-1;if(v>=0)answered++;
+    q.o.forEach((_,j)=>{const l=$('#l'+i+'_'+j);l.classList.remove('right','wrong');if(j===q.a)l.classList.add('right');else if(j===v)l.classList.add('wrong')});
+    if(v===q.a)n++;
+    const w=$('#w'+i);w.textContent=(v===q.a?'Right. ':'Answer: '+q.o[q.a]+'. ')+(q.w||'');w.classList.remove('hide');
+  });
+  const of=t.quiz.length;
+  $('#score').textContent=`You scored ${n} of ${of}`+(answered<of?` (${of-answered} left blank)`:'');
+  const old=scores[t.id]||{best:0,n:0};
+  scores[t.id]={best:Math.max(old.best||0,n),last:n,of,n:(old.n||0)+1,at:today()};
+  try{localStorage.setItem('em-scores',JSON.stringify(scores))}catch(e){}
+  stats();
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const t=h.startsWith('t-')?find(h.slice(2)):null;
+  if(t){$('#home').classList.add('hide');$('#view').classList.remove('hide');renderView(t);$("#view").scrollIntoView({block:"start"})}
+  else{$('#view').classList.add('hide');$('#home').classList.remove('hide');renderList()}
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderChips();renderList()});
+const pick=g=>{filter=g;renderChips();renderList();$('#chips').scrollIntoView({block:'start'})};
+document.querySelectorAll('.chain .node').forEach(n=>{n.addEventListener('click',()=>pick(n.dataset.g));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n.dataset.g)}})});
+addEventListener('hashchange',route);
+$('#resetScores').addEventListener('click',()=>{if(!confirm('Clear all your quiz scores in this browser?'))return;scores={};try{localStorage.removeItem('em-scores')}catch(e){};$('#askStatus').textContent='Scores cleared.';renderList()});
+renderChips();route();
+}
+</script>
+</body>
+</html>
