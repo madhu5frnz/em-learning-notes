@@ -475,7 +475,7 @@ async function doubt(t){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const t=h.startsWith('t-')?find(h.slice(2)):null;
-  if(t){$('#home').classList.add('hide');$('#view').classList.remove('hide');renderView(t);$("#view").scrollIntoView({block:"start"})}
+  stats();if(t){$('#home').classList.add('hide');$('#view').classList.remove('hide');renderView(t);$("#view").scrollIntoView({block:"start"})}
   else{stopSpeech();$('#view').classList.add('hide');$('#home').classList.remove('hide');renderList()}
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;renderChips();renderList()});
