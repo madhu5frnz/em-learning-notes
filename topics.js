@@ -262,8 +262,8 @@ const TOPICS = [
  notes:[
   "<b>DOL start</b> of a large motor draws about 5 to 7 × full-load current at low PF. The voltage dips, which can stall the motor or trip other loads.",
   "<b>Limits:</b> the utility limits the dip at the supply point, and the motor maker gives a minimum starting voltage. Your DBC calc sheets used a 20% limit; confirm TGSPDCL's own figure.",
-  "<b>Ways to cut the dip:</b> autotransformer, series reactor, soft starter, VFD, and capacitor-assisted starting (the FCMA panel in your approvals).",
-  "<b>FCMA idea:</b> during the start a capacitor bank (with reactor/filter) is switched in to supply most of the motor's starting kVAr, so the grid sees far less. It is switched out once the motor is up to speed.",
+  "<b>Ways to cut the dip:</b> autotransformer, series reactor, soft starter, VFD, and reactor starting (the FCMA panels in your 4 LIS approvals).",
+  "<b>FCMA in your sets:</b> a reactor sits in the motor's star point. It holds the motor at about 0.6 of full voltage, so starting current falls from about 6 × to about 3.5 × FLC. Near full speed a bypass VCB shorts the star point. See the FCMA topic for the details.",
   "<b>Quick estimate:</b> dip ≈ S_start ÷ (S_sc + S_start), where S_sc is the fault MVA at the bus (after the line) and S_start is the starting MVA the grid sees.",
   "<b>Long, weak lines</b> lower S_sc, so the same motor makes a bigger dip."
  ],
@@ -274,10 +274,10 @@ const TOPICS = [
   "Your calc sheets found the 20% limit is met on a single 33 kV circuit only up to about 3.4 / 8.8 / 11.5 km for source levels of 250 / 500 / 1000 MVA."
  ]},
  records:"From your records: DBC 33 kV calc sheets and WEG FCMA data.",
- check:"I have not confirmed what the letters FCMA stand for in your makers' papers; check your approved FCMA drawing (ITPL J5165 for BW and VP-II).",
+ check:"The FCMA drawings (Innovative Technomics J5165) do not spell out the letters FCMA, so I have not written an expansion here.",
  quiz:[
   {q:"DOL starting current of a large induction motor is typically…",o:["1 to 2 × FLC","2 to 3 × FLC","5 to 7 × FLC","15 to 20 × FLC"],a:2,w:"DBC's WEG motor: 6.0 pu on DOL."},
-  {q:"In a capacitor-assisted (FCMA) start, the capacitors…",o:["stay on permanently","supply starting kVAr and are switched out after the start","lower the frequency","raise motor speed"],a:1,w:"They cover the large reactive demand only while starting."},
+  {q:"In your FCMA panels, starting current is cut by…",o:["a capacitor bank on the bus","a reactor in the motor's star point","lowering the frequency","a star-delta switch"],a:1,w:"The reactor holds the motor at about 0.6 pu voltage until the bypass VCB closes."},
   {q:"S_start 20 MVA, S_sc 180 MVA. Dip ≈ ?",o:["5%","10%","20%","11%"],a:1,w:"20 ÷ (180 + 20) = 10%."},
   {q:"A longer 33 kV line will…",o:["raise the fault level","lower the fault level and increase the starting dip","have no effect","reduce motor current"],a:1,w:"Line impedance adds to source impedance."},
   {q:"Cutting starting current from 6 pu to 3.5 pu also…",o:["leaves torque unchanged","cuts starting torque a lot (DBC: 0.27 pu)","raises torque","doubles torque"],a:1,w:"Torque falls roughly with the square of voltage at the motor."},
@@ -453,6 +453,153 @@ const TOPICS = [
   {q:"Hook height must allow…",o:["lifting the longest part clear over installed equipment","only reaching the floor","touching the roof","nothing in particular"],a:0,w:"A rotor or column piece is long; it must clear the motors."},
   {q:"Indian code of practice for EOT cranes?",o:["IS 3177","IS 2026","IS 3043","IS 9906"],a:0,w:"IS 3043 is earthing; IS 2026 is transformers."},
   {q:"A crane drawing shows no hook level. Remark?",o:["Ignore it","Ask for hook level and a lifting-height diagram with the heaviest and longest parts","Ask for the paint shade","Ask for motor kW"],a:1,w:"Without it, you can't check the lift."}
+ ]
+},
+{
+ id:"excitation-panel", added:"2026-12-23", group:"Motors",
+ title:"Excitation panels for brushless synchronous motors",
+ why:"You reviewed the BW (Sanelec) and DBC (Reivax) excitation panel sets on 22.12.2026.",
+ notes:[
+  "<b>Job of the panel:</b> it feeds DC to the exciter field. The exciter's rotating diodes turn that into DC for the main rotor field, with no brushes. While running, the panel holds the set PF or kVAr.",
+  "<b>2A + 2M:</b> two digital AVR channels, each with auto mode (PF or kVAr control) and manual mode (field current). If one channel fails, the other takes over.",
+  "<b>Power source:</b> a small excitation transformer (BW and DBC: 5 kVA, 11 kV/180 V) feeds the IGBT power modules. A 415 V auxiliary transformer feeds the electronics, and the controls run on DC.",
+  "<b>Field application:</b> the motor runs up as an induction motor. When the speed relay sees about 95% speed and the motor breaker is closed, the field is applied after a short delay and the rotor pulls into step.",
+  "<b>Ceiling voltage:</b> the highest field voltage the panel can force during a dip or pull-in. Every part of the field circuit, including the drive module, must be rated above it.",
+  "<b>Protections:</b> 59/27 over/under voltage, 76F field over-current, 59F field over-voltage, 40 loss of field, 78 pull-out, and rotating diode failure. A trip opens the motor breaker through 86.",
+  "<b>Excitation transformer on 11 kV:</b> its full-load current is well under 1 A, so the motor feeder relay cannot see a fault inside it. It needs its own HV fuse and isolator, and its location must be shown.",
+  "<b>Emergency stops:</b> use NC contacts in series that trip by de-energising, so a broken wire also trips. Contacts in parallel that trip by energising let a broken wire go unnoticed."
+ ],
+ example:{title:"Worked example: BW and DBC field ratings",lines:[
+  "BW exciter field: 48.9 V / 6.1 A at no load, 99.9 V / 12.5 A at full load. Ceiling voltage 159.8 V, which is 1.6 × the full-load field voltage.",
+  "BW drive module is rated 150 V, below the 159.8 V ceiling, so it became a remark.",
+  "DBC ceiling is 134.4 V, 13.9 A, inside its driver rating, so that BW point does not apply.",
+  "Excitation transformer current at 11 kV: 5,000 ÷ (1.732 × 11,000) = 0.26 A. BW motor FLC is 228 A, so the motor relay cannot protect this transformer.",
+  "Both sets take a 2 s start on sheet 3, which is WEG's DOL figure. With FCMA, WEG gives about 7 s for BW and 8.5 s for DBC."
+ ]},
+ records:"From your records: BW excitation panel review (Sanelec R2, 17 remarks) and DBC review (Reivax, 16 remarks), 22.12.2026.",
+ check:"The 95% speed and short delay are from the BW flow chart; DBC timings may differ. The type of HV fuse is for the maker to propose.",
+ quiz:[
+  {q:"In a brushless synchronous motor, the main rotor field gets DC from…",o:["slip rings and brushes","rotating diodes on the shaft, fed by the exciter","the stator directly","the FCMA reactor"],a:1,w:"The exciter's AC is rectified by diodes that turn with the rotor."},
+  {q:"\"2A + 2M\" on an excitation panel means…",o:["2 ammeters and 2 meters","two channels, each with auto and manual modes","two motors and two auxiliaries","2 alarms and 2 trips"],a:1,w:"Redundant channels: if one fails, the other takes over."},
+  {q:"The drive module must be rated above the…",o:["no-load field voltage","full-load field voltage","ceiling voltage","11 kV supply"],a:2,w:"Field forcing goes up to the ceiling voltage."},
+  {q:"A fail-safe emergency stop circuit uses…",o:["NO contacts in parallel, energise to trip","NC contacts in series, de-energise to trip","one contact only","a timer"],a:1,w:"A broken wire then trips, instead of hiding."},
+  {q:"5 kVA transformer at 11 kV: full-load current?",o:["0.26 A","2.6 A","26 A","0.026 A"],a:0,w:"5,000 ÷ (1.732 × 11,000) = 0.262 A."},
+  {q:"When is the field normally applied?",o:["Before the breaker closes","At standstill","Near full speed (about 95%), after a short delay","After an hour of running"],a:2,w:"Then the rotor can pull into step smoothly."}
+ ]
+},
+{
+ id:"fcma-starting", added:"2026-12-23", group:"Motors",
+ title:"FCMA reactor starting: sequence, timers and interlocks",
+ why:"You reviewed the BW, DBC and VP-II FCMA sets (Innovative Technomics, approved 09.12.2026).",
+ notes:[
+  "<b>Where the reactor sits:</b> a three-phase reactor in the motor's star point, on the neutral ends U2, V2, W2. The main VCB feeds U1, V1, W1 as usual.",
+  "<b>What it does:</b> it holds the motor at about 0.58 to 0.60 of full voltage, so starting current falls from about 6 × FLC to about 3.4 to 3.6 ×. Torque falls with the square of the voltage.",
+  "<b>Bypass:</b> near full speed the bypass VCB shorts the star point, and the motor runs as a normal star-connected motor on full voltage.",
+  "<b>Timers:</b> one timer (T41 in your sets) closes the bypass. A second (T1) supervises: if flux is still sensed, a lockout relay trips the main VCB. Both must be set from the motor's start time and safe locked-rotor time.",
+  "<b>Interlocks:</b> the main VCB closes only if the FCMA is healthy and the bypass is open, and the bypass trips when the main VCB opens. On a synchronous motor, the field should go on only after the bypass closes, so the two panels need a signal between them.",
+  "<b>Ratings to check:</b> bypass VCB short-time rating against the switchboard, reactor starting duty and temperature setting, the differential CTs, and the star-point earthing resistor and switch."
+ ],
+ example:{title:"Worked example: BW 4000 kW torque at FCMA voltage",lines:[
+  "WEG locked-rotor torque on DOL: 0.75 × full-load torque.",
+  "At 0.58 pu voltage: 0.75 × 0.58² = 0.75 × 0.336 = 0.25 pu.",
+  "Pump load torque at start is about 0.3 pu, so the motor may not break away. The FCMA sheet showed 0.387 pu because it did not use WEG's data.",
+  "Timers: WEG gives a 7 s start and 11 s locked-rotor time with FCMA. T41 at 15 s closes the bypass after the 11 s limit, and a stalled motor could carry 3.4 × FLC for 25 s."
+ ]},
+ records:"From your records: BW (14 remarks), DBC (15) and VP-II (14) FCMA remarks notes, 22 and 23.12.2026.",
+ check:"The drawings don't spell out the letters FCMA, and they don't say what the star-point resistor is for. Ask the maker for both.",
+ quiz:[
+  {q:"In your FCMA panels the starting reactor is placed…",o:["in the 11 kV supply cable","in the motor's star point","across the motor as a shunt","in the exciter field"],a:1,w:"The bypass VCB later shorts the star point."},
+  {q:"Motor voltage at start is 0.6 pu. Starting torque compared with DOL?",o:["60%","36%","77%","100%"],a:1,w:"Torque goes with voltage squared: 0.6² = 0.36."},
+  {q:"DOL locked-rotor torque 0.75 pu, FCMA voltage 0.58 pu. Starting torque?",o:["0.44 pu","0.25 pu","0.58 pu","0.75 pu"],a:1,w:"0.75 × 0.58² = 0.25 pu."},
+  {q:"The bypass timer should be set…",o:["at a round 15 s","longer than the safe locked-rotor time","from the actual start time, inside the safe locked-rotor time","at 25 s to be safe"],a:2,w:"A timer past the stall limit lets a stuck motor overheat."},
+  {q:"If the bypass fails to close…",o:["nothing happens","the supervision timer drops the lockout relay and trips the main VCB","the motor speeds up","the excitation panel closes it"],a:1,w:"T1 and d0 in your sets."},
+  {q:"On a synchronous motor, the field should go on…",o:["before the main VCB closes","after the bypass VCB has closed","with the reactor still in at 50% speed","never"],a:1,w:"Your reviews found no signal between the FCMA and excitation panels."}
+ ]
+},
+{
+ id:"start-time-check", added:"2026-12-23", group:"Motors",
+ title:"Checking a motor start: start time, stall time and inertia",
+ why:"Your FCMA reviews found start-time and inertia errors in all three starting studies.",
+ notes:[
+  "<b>Start time:</b> t = J × ω ÷ T_acc. J is the total inertia of motor and pump (kgm²), ω the speed in rad/s (2π × rpm ÷ 60), and T_acc the average spare torque (motor torque minus load torque).",
+  "<b>GD² and J:</b> GD² = 4 × J, both in kgm². If a J value is entered as GD², the inertia comes out four times too small and the start looks much shorter than it is.",
+  "<b>Safe locked-rotor (stall) time:</b> how long the motor can carry starting current, cold or hot, without damage. The start time must be clearly shorter, and the timers must sit between the two.",
+  "<b>Low voltage:</b> torque falls with voltage squared. At 90% voltage the motor gives 0.81 of its torque, so the start takes longer. Check the start at 90% voltage.",
+  "<b>Torque margin:</b> motor torque must stay above pump torque at every speed. A margin of about 10 to 15% of full-load torque is a common check.",
+  "<b>Use the motor maker's data:</b> speed, full-load torque, torque and current curves, and inertia must come from the approved motor data sheet, not a generic curve."
+ ],
+ example:{title:"Worked example: DBC 5600 kW start",lines:[
+  "J = 2,304.5 (WEG motor) + 2,306.5 (pump) = 4,611 kgm². ω = 2π × 600 ÷ 60 = 62.83 rad/s.",
+  "For the 10.7 s start found in your review: T_acc = 4,611 × 62.83 ÷ 10.7 = 27,075 Nm, about 0.30 of the 89,127 Nm full-load torque.",
+  "The FCMA sheet used 1,335.1 kgm² for the motor, which is BW's figure. Total J becomes 3,641.6, so the start looks about 21% shorter than it is.",
+  "WEG's safe locked-rotor time is 10 s, so a 10.7 s start leaves no margin.",
+  "VP-II: if 68 + 8.93 are really J values, the start is about 10.5 s, and about 15.5 s at 90% voltage, longer than the 15 s bypass timer."
+ ]},
+ records:"From your records: BW, DBC and VP-II FCMA starting sheets and your remarks notes (Dec 2026).",
+ check:"The 10 to 15% torque margin is common practice, not a code value. CG's hot and cold stall times for VP-II are not in the set.",
+ quiz:[
+  {q:"GD² = 400 kgm². J = ?",o:["1,600 kgm²","100 kgm²","400 kgm²","200 kgm²"],a:1,w:"J = GD² ÷ 4."},
+  {q:"If J is wrongly entered as GD², the calculated start time is…",o:["4 × too long","4 × too short","unchanged","2 × too long"],a:1,w:"The inertia used is a quarter of the real value."},
+  {q:"At 90% voltage, motor torque is about…",o:["90%","81%","73%","100%"],a:1,w:"0.9² = 0.81."},
+  {q:"600 rpm in rad/s?",o:["62.83","10","3,770","31.4"],a:0,w:"2π × 600 ÷ 60 = 62.83."},
+  {q:"Start time 10.7 s, safe locked-rotor time 10 s. Verdict?",o:["Fine","No margin: a slow start could overheat the motor, so ask for a fix","Set the timer to 25 s","Ignore it at site"],a:1,w:"The start must finish well inside the stall time."},
+  {q:"Inertia and torque curves for the study should come from…",o:["a generic catalogue","the approved motor maker's data sheet","the panel maker's estimate","the civil drawing"],a:1,w:"Your reviews found generic curves and copied inertia."}
+ ]
+},
+{
+ id:"fault-level", added:"2026-12-23", group:"Protection",
+ title:"Fault level and short-time ratings of switchgear",
+ why:"ITPL kept 25 kA on the FCMA bypass VCBs against the 40 kA you asked for.",
+ notes:[
+  "<b>Fault level</b> is the current (kA) or power (MVA) that flows into a short circuit at a point. MVA = 1.732 × kV × kA.",
+  "<b>Two ratings on a breaker:</b> breaking capacity (the kA it can interrupt) and short-time withstand (the kA it can carry for 1 s or 3 s without damage). Busbars, CTs and cables have short-time ratings too.",
+  "<b>Everything on one bus</b> should be rated for that bus's fault level. A panel on the same 11 kV system as a 40 kA switchboard is normally asked to match it, unless a fault study shows a lower value.",
+  "<b>Rough fault current</b> behind a transformer: rated current × 100 ÷ Z%, with a strong source. Source impedance and line length lower it further.",
+  "<b>Running motors add to the fault</b> for the first few cycles, by about their locked-rotor current.",
+  "<b>When a maker offers a lower rating</b> to save cost, ask for a fault study and accept only if it shows margin."
+ ],
+ example:{title:"Worked example: 25 kA against 40 kA at 11 kV",lines:[
+  "40 kA at 11 kV = 1.732 × 11 × 40 = 762 MVA. 25 kA = 1.732 × 11 × 25 = 476 MVA.",
+  "Illustration: a 10 MVA, 11 kV transformer with Z 10% (assumed) has rated current 525 A, so the fault is about 5.2 kA with a strong source.",
+  "So the real pump-house fault level may be well under 25 kA, but a study has to show it. Until then, matching the 40 kA HTS switchboard is the safe ask."
+ ]},
+ records:"From your records: FCMA deviation lists (department 23.10.2026, ITPL 28.10.2026) and the HTS 11 kV switchboard (40 kA).",
+ check:"The 10% impedance is assumed for the example. Your actual source transformers and line data decide the real figure.",
+ quiz:[
+  {q:"25 kA at 11 kV is about…",o:["476 MVA","275 MVA","762 MVA","25 MVA"],a:0,w:"1.732 × 11 × 25 = 476 MVA."},
+  {q:"Short-time withstand means…",o:["the kA the breaker can interrupt","the kA it can carry for a set time (1 s or 3 s) without damage","the motor starting current","the CT ratio"],a:1,w:"Breaking capacity and short-time withstand are separate ratings."},
+  {q:"10 MVA, 11 kV, Z 10%: fault current with a strong source?",o:["0.5 kA","5.2 kA","52 kA","25 kA"],a:1,w:"525 A × 100 ÷ 10 = 5,250 A."},
+  {q:"A maker offers 25 kA instead of 40 kA to save cost. First step?",o:["Accept it","Ask for a fault study showing the real level with margin","Reject the panel","Lower the switchboard rating"],a:1,w:"Decide on data, not on price."},
+  {q:"Running motors feed a fault for the first cycles with about…",o:["no current","their locked-rotor current","their no-load current","half their FLC"],a:1,w:"The motor acts as a generator briefly."},
+  {q:"Which item does not need a short-time rating?",o:["Busbar","CT","Breaker","Lamp test push button"],a:3,w:"Only parts in the main current path carry fault current."}
+ ]
+},
+{
+ id:"ct-classes", added:"2026-12-23", group:"Protection",
+ title:"CT classes: metering, 5P10 and PS/PX for differential",
+ why:"The FCMA sets show both differential CT cores as PX; the department asked for PS + 5P10.",
+ notes:[
+  "<b>Metering CT</b> (class 0.5 or 1): accurate at normal current, and saturates early on purpose so the meters are protected.",
+  "<b>Protection class 5P10:</b> composite error up to 5% at 10 × rated current. Used for overcurrent and earth fault relays.",
+  "<b>Class PS (IS) or PX (IEC 61869-2):</b> defined by knee-point voltage, magnetising current at that voltage, and secondary resistance. Used for differential (87M, 87T) and REF, where both sides must behave alike.",
+  "<b>Knee-point voltage:</b> where 10% more voltage needs 50% more magnetising current. For a high-impedance differential, it must be above about twice the voltage across the relay circuit during a through fault (check the relay maker's formula).",
+  "<b>Two cores:</b> one PS core for the differential relay and one 5P10 core for overcurrent, so the two relays don't load one core.",
+  "<b>One location, one supplier:</b> all sheets must agree on where the CTs sit (motor terminal box, FCMA panel or switchboard), who supplies them, and the ratio."
+ ],
+ example:{title:"Worked example: the FCMA differential CTs",lines:[
+  "Drawings: 600/5 CT with two PX cores, shown in three places, marked as the motor maker's scope.",
+  "Ask for one PS core (knee-point voltage, Rct and magnetising current stated) for 87M, and one 5P10 core for overcurrent, with one location and one supplier on all sheets.",
+  "A 600/5 5P10 core keeps within 5% error up to 10 × 600 = 6,000 A primary."
+ ]},
+ records:"From your records: BW and DBC FCMA deviation lists and remarks notes (Dec 2026).",
+ check:"The knee-point rule here is for high-impedance schemes; numerical low-impedance relays use their own formula. Check the current IS number for class PS before quoting it.",
+ quiz:[
+  {q:"5P10 means…",o:["5% error up to 10 × rated current","10% error at 5 × rated current","5 A secondary, 10 VA","class 5, 10 cores"],a:0,w:"5 = error %, P = protection, 10 = accuracy limit factor."},
+  {q:"Which CT class suits motor differential protection?",o:["0.5 metering","PS or PX","5P20 only","Any class"],a:1,w:"Differential needs matched CTs defined by knee point."},
+  {q:"Knee-point voltage is where…",o:["10% more voltage needs 50% more magnetising current","the CT breaks","secondary current is zero","ratio error is 5%"],a:0,w:"Above it the core saturates fast."},
+  {q:"Why not use a metering CT for protection?",o:["It is too big","It saturates early, so it under-reads fault current","It costs more","It has no ratio"],a:1,w:"Metering cores are meant to saturate."},
+  {q:"600/5, 5P10 core: error limit holds up to what primary current?",o:["600 A","3,000 A","6,000 A","60,000 A"],a:2,w:"10 × 600 A."},
+  {q:"Why two separate cores?",o:["It looks better","So the differential and overcurrent relays don't load one core","To double the ratio","For metering"],a:1,w:"Each relay gets a core suited to it."}
  ]
 }
 ];
