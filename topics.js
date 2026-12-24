@@ -601,5 +601,124 @@ const TOPICS = [
   {q:"600/5, 5P10 core: error limit holds up to what primary current?",o:["600 A","3,000 A","6,000 A","60,000 A"],a:2,w:"10 × 600 A."},
   {q:"Why two separate cores?",o:["It looks better","So the differential and overcurrent relays don't load one core","To double the ratio","For metering"],a:1,w:"Each relay gets a core suited to it."}
  ]
+},
+{
+ id:"pipe-thickness", added:"2026-12-23", group:"Hydraulics",
+ title:"Pressure main thickness: hoop stress, design head and minimum thickness",
+ why:"The CE's memo fixed 16 mm for the DBC pressure main against 12/10 mm in the agreement, with no calculation shown.",
+ notes:[
+  "<b>Hoop stress check:</b> t = P × D ÷ (2 × f × e). P is the internal pressure (N/mm²), D the steel pipe diameter (mm), f the allowable stress and e the weld efficiency. Add a corrosion allowance (often 2 mm) on top.",
+  "<b>Pressure from head:</b> P (N/mm²) = head (m) × 9.81 ÷ 1000. So 100 m of water is about 0.98 N/mm², or about 10 kg/cm².",
+  "<b>Allowable stress:</b> a fraction of the steel's yield stress. E250 steel (IS 2062) yields at 250 N/mm². A lower fraction is used for working pressure, and a higher one for short surge or test pressure.",
+  "<b>Weld efficiency:</b> 0.9 for shop welds with full radiography, lower (0.8) for field welds with less testing. A lower e gives a thicker pipe.",
+  "<b>Which head:</b> the design head is the highest steady pressure along the line (pump head minus friction lost to that point, plus the ground dip). Surge and the pump's shut-off head must be checked separately, with the surge protection in place.",
+  "<b>Other checks:</b> thickness can also be set by handling (a minimum like (D + 508) ÷ 400 mm), by buckling under vacuum, and by soil and traffic load over a buried pipe. If one of these governs, the sheet must say so."
+ ],
+ example:{title:"Worked example: DBC 1900 mm main at 109.70 m design head",lines:[
+  "P = 109.70 × 9.81 ÷ 1000 = 1.076 N/mm².",
+  "Allowable f = 0.5 × 250 = 125 N/mm² (assumed fraction), e = 0.8 (field weld, as in the memo).",
+  "t = 1.076 × 1900 ÷ (2 × 125 × 0.8) = 10.2 mm; with 2 mm corrosion, about 12.2 mm. With e = 0.9 it is 9.1 mm, or about 11.1 mm.",
+  "Handling minimum: (1900 + 508) ÷ 400 = 6.0 mm, so hoop stress governs, not handling.",
+  "So 16 mm needs a stated reason (buckling, soil load or surge). That was the point raised on the CE's memo."
+ ]},
+ records:"From your records: CE Nalgonda's DBC pressure main thickness memo (09.12.2026) and the BW/DBC pressure main sheets you reviewed on 23.12.2026.",
+ check:"Unchecked: the exact allowable-stress fraction and corrosion allowance in IS 5822, and the handling formula (taken from AWWA M11). Confirm the clause in the current IS 5822 before quoting it in a remark.",
+ quiz:[
+  {q:"100 m of water head is about…",o:["0.1 N/mm²","0.98 N/mm²","9.8 N/mm²","98 N/mm²"],a:1,w:"100 × 9.81 ÷ 1000 = 0.98 N/mm², about 10 kg/cm²."},
+  {q:"In t = P × D ÷ (2 × f × e), lowering weld efficiency e from 0.9 to 0.8 makes t…",o:["smaller","larger","no change","zero"],a:1,w:"e is in the denominator, so the pipe gets thicker."},
+  {q:"P = 1.0 N/mm², D = 1600 mm, f = 125 N/mm², e = 0.8. Hoop thickness?",o:["4 mm","8 mm","16 mm","32 mm"],a:1,w:"1.0 × 1600 ÷ (2 × 125 × 0.8) = 8 mm."},
+  {q:"Yield stress of IS 2062 E250 steel?",o:["150 N/mm²","250 N/mm²","350 N/mm²","415 N/mm²"],a:1,w:"The grade number is the yield stress."},
+  {q:"Which is NOT a separate thickness check for a buried MS main?",o:["Buckling under vacuum","Soil and traffic load","Handling minimum","Motor power factor"],a:3,w:"Power factor has nothing to do with pipe wall."},
+  {q:"The design head on the CE's DBC memo is well below the pump shut-off head. What should be asked?",o:["Nothing","How closure against a running pump is prevented, or a check at shut-off","Reduce the pump head","Remove the surge vessel"],a:1,w:"A closed valve with the pump running puts shut-off head on the line."}
+ ]
+},
+{
+ id:"hgl-branches", added:"2026-12-23", group:"Hydraulics",
+ title:"Friction loss, HGL and branch off-takes on a pressure main",
+ why:"The BW sheets start the branch HGLs from the old line, higher than the pump house HGL, and the branches have no flow control.",
+ notes:[
+  "<b>HGL (hydraulic grade line):</b> the level water would rise to in a standpipe at each point. It starts at the delivery cistern level and rises toward the pump by the friction lost on the way.",
+  "<b>Hazen-Williams:</b> hf = 10.67 × L × Q^1.852 ÷ (C^1.852 × D^4.87), with L and D in m and Q in m³/s. C is about 130–140 for lined steel. Loss rises steeply as D falls (power 4.87).",
+  "<b>Pump head</b> = HGL at the pump house − sump level + losses inside the pump house (bends, valves, column). If that is above the duty head, the pump runs back on its curve and gives less water.",
+  "<b>Branch off-take:</b> the branch starts from the main HGL at its off-take chainage. It can never start higher than the HGL at the pump house.",
+  "<b>Excess head on a branch:</b> if a branch's own cistern is much lower than the main HGL at the off-take, the branch will take more than its share. A flow control valve or orifice is needed to hold its design flow.",
+  "<b>Check the drawing against the sheets:</b> the L-section pressure row, the HGL and the pipe sizes must come from the same design."
+ ],
+ example:{title:"Worked example: DBC 1900 mm × 8,150 m at 7.30 cumecs",lines:[
+  "Velocity = 7.30 ÷ (0.785 × 1.9²) = 2.57 m/s.",
+  "Hazen-Williams with C = 130 (assumed): hf = 10.67 × 8150 × 7.30^1.852 ÷ (130^1.852 × 1.9^4.87) ≈ 18.4 m. The sheet gives 17.98 m, so they agree closely.",
+  "HGL at the pump house = 147.00 + 17.98 = 164.98, as on the sheet.",
+  "Pump head ≈ 164.98 − sump level + pump-house losses. With duty 102 m, only 1–2 m is left for those losses, as noted in the review.",
+  "BW: Wadapally branch HGL was taken as 150.71, above the pump house HGL of 149.37. That cannot happen, so it is from the old design."
+ ]},
+ records:"From your records: BW and DBC pressure main L-section, HGL and friction sheets reviewed on 23.12.2026.",
+ check:"C = 130 is assumed for the example. The design value of C for your lined MS pipes should come from the approved design.",
+ quiz:[
+  {q:"The HGL at a point is…",o:["the ground level","the level water would rise to in a standpipe there","the pipe invert","the cistern bed level"],a:1,w:"It shows the pressure head plus elevation."},
+  {q:"In Hazen-Williams, halving D (same Q) raises friction loss roughly…",o:["2 times","4 times","about 29 times","no change"],a:2,w:"2^4.87 ≈ 29."},
+  {q:"DBC: cistern 147.00, friction 17.98 m. HGL at the pump house?",o:["129.02","147.00","164.98","182.00"],a:2,w:"147.00 + 17.98."},
+  {q:"A branch HGL higher than the pump house HGL means…",o:["the branch needs a bigger pump","the calculation is wrong","the main is too big","nothing"],a:1,w:"The HGL only falls going away from the pump."},
+  {q:"A branch with 30 m of spare head and no flow control will…",o:["take less than its share","take more than its share and starve the main cistern","stop","need no valve"],a:1,w:"Extra head pushes extra flow down the easy path."},
+  {q:"7.30 m³/s in a 1.9 m pipe gives velocity about…",o:["0.8 m/s","1.5 m/s","2.6 m/s","5.0 m/s"],a:2,w:"7.30 ÷ 2.835 = 2.57 m/s."}
+ ]
+},
+{
+ id:"lt-breaking-capacity", added:"2026-12-23", group:"Protection",
+ title:"LT switchboards: MCB and MCCB breaking capacity, and CT ratios on an SLD",
+ why:"The Thopucherla LT SLD still shows 10 kA MCBs on F1 and F2, and CT-2 and CT-3 have no ratio, though the agency says both are complied.",
+ notes:[
+  "<b>LT fault current</b> at the transformer's LV terminals ≈ rated LV current × 100 ÷ Z%, with a strong source. Cable length to the panel lowers it.",
+  "<b>MCB</b> (IS/IEC 60898-1): rated short-circuit capacity Icn, usually 6 or 10 kA. Meant for small final circuits, not near a big transformer.",
+  "<b>MCCB and ACB</b> (IS/IEC 60947-2): Icu is the ultimate breaking capacity; Ics is the service breaking capacity, given as 25/50/75/100% of Icu. After a fault at Ics the breaker can still be used.",
+  "<b>Rule:</b> every breaker on a bus must have breaking capacity at least the fault level at that point. If not, a backed-up (cascade) scheme must be proven by the maker's tables.",
+  "<b>CT on an SLD:</b> each CT shows its ratio (e.g. 1000/5), class (0.5, 1, 5P10) and burden (VA), so the meter or relay can be set and the CT bought right.",
+  "<b>Agency letters:</b> check each \"complied\" claim on the revised drawing itself before accepting it."
+ ],
+ example:{title:"Worked example: a 500 kVA, 433 V transformer (illustration)",lines:[
+  "Rated LV current = 500 ÷ (1.732 × 0.433) = 667 A.",
+  "With Z = 4.5% (assumed): fault ≈ 667 × 100 ÷ 4.5 = 14.8 kA at the LV terminals.",
+  "A 10 kA MCB on the main LT bus would not clear this safely. A 25 kA MCCB would.",
+  "Thopucherla R4: F1 and F2 still 10 kA, so the 25 kA remark stays open until the agency shows a lower fault level or changes the breakers."
+ ]},
+ records:"From your records: Thopucherla LT SLD R4 remarks and the agency's covering letter of 18.12.2026 (endorsed by EE on 23.12.2026).",
+ check:"The 500 kVA rating and Z 4.5% are assumed for the example; use the actual Thopucherla transformer data. Check the current IS numbers for MCBs and MCCBs before quoting them.",
+ quiz:[
+  {q:"500 kVA at 433 V: rated LV current about…",o:["67 A","667 A","1,155 A","6,670 A"],a:1,w:"500 ÷ (1.732 × 0.433)."},
+  {q:"667 A with Z 5%: LV fault current about…",o:["3.3 kA","13.3 kA","33 kA","133 kA"],a:1,w:"667 × 100 ÷ 5 = 13,340 A."},
+  {q:"Icu of an MCCB is…",o:["its rated current","its ultimate breaking capacity","its CT ratio","its trip time"],a:1,w:"Ics is the service breaking capacity, a percent of Icu."},
+  {q:"A 10 kA MCB at a point with 14 kA fault level is…",o:["fine","under-rated; it may fail to clear the fault","over-rated","only a metering issue"],a:1,w:"Breaking capacity must be at least the fault level."},
+  {q:"Which code covers MCCBs?",o:["IEC 60898-1","IEC 60947-2","IEC 60076-11","IS 5822"],a:1,w:"60898-1 is for MCBs; 60947-2 for circuit-breakers like MCCB and ACB."},
+  {q:"A CT on an SLD should show at least…",o:["its colour","ratio, class and burden","its weight","its supplier's address"],a:1,w:"These let the meter or relay be matched."}
+ ]
+},
+{
+ id:"lt-transformer-sizing", added:"2026-12-24", group:"Transformers",
+ title:"Sizing an LT transformer: load list, motor current and sequential starting",
+ why:"The Thopucherla SLD shows 2 x 650 kVA, while the estimate has 400 kVA and the load is about 350–370 kVA.",
+ notes:[
+  "<b>Start from a load list:</b> every motor and auxiliary with its kW, efficiency, power factor and how many run together. Spares and standby units are not added to the running load.",
+  "<b>Motor input kVA</b> = kW ÷ (efficiency × PF). <b>Full-load current</b> = kVA ÷ (1.732 × kV). A 135 kW, 415 V motor at 0.95 efficiency and 0.88 PF draws about 225 A.",
+  "<b>Check the motor current on the SLD</b> against the pump-motor data sheet. A current well above the formula value means a wrong efficiency or PF was taken, and it makes cables, breakers and CTs oversized.",
+  "<b>Pick the next standard rating</b> above running load plus a margin (often 10 to 25%, a practice value). Distribution transformer ratings in IS 1180 run 250, 315, 400, 500, 630, 1000 kVA and so on. A rating like 650 kVA is not standard and costs more.",
+  "<b>Starting current:</b> DOL start draws about 6 × FLC. Star-delta draws about one third of that. A soft starter is set, often 2.5 to 4 × FLC. The transformer can carry this for a few seconds, but the voltage dips and the incomer may trip.",
+  "<b>Sequential start interlock:</b> the second pump starts only after the first is up to speed, so the two starting currents never add. This keeps the incomer and transformer smaller."
+ ],
+ example:{title:"Worked example: Thopucherla 2 x 135 kW pumps",lines:[
+  "Each motor: 135 ÷ (0.95 × 0.88) = 161.5 kVA; current = 161.5 ÷ (1.732 × 0.415) = 225 A. The SLD shows 261 A, which needs efficiency × PF of only 0.72, so check it with the pump data sheet.",
+  "Two pumps running: 2 × 161.5 = 323 kVA. Add about 30 kVA for lights, crane, valves and fans (assumed): about 353 kVA, close to your 350–370 kVA.",
+  "With a 20% margin: 353 × 1.2 = 424 kVA, so 500 kVA. A 400 kVA unit would run at 88%, which is workable but tight. 650 kVA is not a standard rating.",
+  "Starting: your review took about 600 A per motor at start, so both together draw about 1,200 A against a 1000 A incomer. Starting one after the other keeps it near 600 A + 225 A = 825 A."
+ ]},
+ records:"From your records: Thopucherla LT SLD R4 remarks and your talk with Claude on 24.12.2026 (650 vs 400 vs 500 kVA, motor 261 A, sequential start).",
+ check:"Unchecked: the full list of preferred ratings in the current IS 1180 Part 1 edition, and the 30 kVA auxiliary load and 0.95/0.88 motor values, which are assumed. Take efficiency and PF from the approved motor data sheet.",
+ quiz:[
+  {q:"135 kW motor, efficiency 0.95, PF 0.88, 415 V. Full-load current about…",o:["188 A","225 A","261 A","325 A"],a:1,w:"135 ÷ (0.95 × 0.88) = 161.5 kVA; 161.5 ÷ (1.732 × 0.415) = 225 A."},
+  {q:"Which is a standard distribution transformer rating?",o:["650 kVA","600 kVA","630 kVA","700 kVA"],a:2,w:"630 kVA is a preferred rating; 650 kVA is not."},
+  {q:"Running load 353 kVA, margin 20%. Which rating?",o:["315 kVA","400 kVA","500 kVA","1000 kVA"],a:2,w:"353 × 1.2 = 424 kVA, so the next standard size is 500 kVA."},
+  {q:"Star-delta starting current is about what part of DOL starting current?",o:["One half","One third","Same","Two times"],a:1,w:"Each winding gets 1/√3 of the voltage, and line current falls to about one third."},
+  {q:"Main reason for a sequential start interlock on two pumps?",o:["Better PF","So the two starting currents don't add and trip the incomer","To save cable","To raise the head"],a:1,w:"One pump starts, settles, then the next starts."},
+  {q:"323 kVA on a 400 kVA transformer is a loading of about…",o:["61%","71%","81%","91%"],a:2,w:"323 ÷ 400 = 0.81."}
+ ]
 }
+
 ];
