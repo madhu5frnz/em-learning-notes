@@ -124,13 +124,16 @@ td:last-child{font-weight:600}
     <tr><td>Water under the wall</td><td>Cut-off</td></tr>
     <tr><td>Fast water digging the bed</td><td>Cistern, end sill, pitching</td></tr>
     <tr><td>Water around the ends</td><td>Abutment</td></tr>
-    <tr><td>Water eating the bank corners</td><td>Wing walls</td></tr>
-    <tr><td>Flood around the dam</td><td>Flank bund</td></tr>
+    <tr><td>Water eating the bank beside the dam</td><td>Wing walls</td></tr>
+    <tr><td>Water getting behind the walls</td><td>Return walls</td></tr>
+    <tr><td>Flood going over the banks</td><td>Flank bund</td></tr>
+    <tr><td>Water washing the bund away</td><td>Stone revetment</td></tr>
     <tr><td>Water trapped behind the wall</td><td>Weep holes</td></tr>
   </tbody></table>
   <h3>Levels in this model (metres)</h3>
   <table class="num"><tbody>
-    <tr><td>Top of bund and abutment, upstream</td><td>+139.97</td></tr>
+    <tr><td>Top of bund and walls, upstream</td><td>+139.97</td></tr>
+    <tr><td>Top of bund and walls, downstream</td><td>+137.82</td></tr>
     <tr><td>Crest</td><td>+135.72</td></tr>
     <tr><td>Stream bed</td><td>+133.22</td></tr>
     <tr><td>Cistern floor</td><td>+132.42</td></tr>
@@ -4534,7 +4537,7 @@ const rl = z => '+' + (SIZE.bedRL + z).toFixed(2);
 
 /* ---------- lessons ---------- */
 const STEPS = [
- { id:'start', name:'What a check dam is', cam:[196,-104,66,18,0,-2], h:0.35, parts:[],
+ { id:'start', name:'What a check dam is', cam:[208,-128,84,20,-6,-3], h:0.35, parts:[],
    what:'A check dam is a low wall built across a stream. This one is 180 m long and its top is only 2.5 m above the stream bed.',
    job:'It holds back a shallow pond. The water soaks slowly into the ground and refills nearby wells. Extra water flows over the top.',
    like:'Your hand held across a small water channel. Water collects behind your hand, then spills over it.',
@@ -4581,35 +4584,41 @@ const STEPS = [
    like:'Shoes on your feet. The shoes take the wear, not your skin.',
    size:'0.6 m thick on the upstream side and 0.9 m thick on the downstream side.',
    miss:'Water washes the soft bed away little by little, until the end sill hangs over a hole.', flow:'over', gone:'bedscour' },
- { id:'abutment', name:'Abutment', cam:[52,-32,24,91,-5,2], h:0.4, parts:['abutment'], label:['Abutment',[90,-3,4.6]],
-   what:'The tall, heavy wall at each end of the body wall. There are two, one on each bank.',
+ { id:'abutment', name:'Abutment', cam:[50,-37,26,91,-6,2], h:0.4, parts:['abutment'], label:['Abutment',[90,-3,4.6]],
+   what:'The tall, heavy wall at each end of the body wall. There are two, one on each bank. It stands in line with the stream.',
    job:'It joins the dam to the bank, holds back the bank soil, and keeps the water flowing over the crest.',
    like:'The two posts of a door. The door closes the gap, and the posts join it to the house.',
    size:'9.05 m from its base to its top. The top is 4.25 m higher than the crest.',
    miss:'Water cuts into the soft soil at the ends and goes around the wall. Then the dam stands in the stream, but holds nothing.', gone:'aroundwall' },
- { id:'wing-walls', name:'Wing walls', cam:[50,-46,40,95,-8,1], h:0.5, parts:['wing'], label:['Downstream wing wall',[95.5,-24.5,4]], label2:['Upstream wing wall',[95.5,10.5,5.1]],
-   what:'Slanting walls that open out from the abutment into the bank, on both the upstream and downstream sides.',
-   job:'The upstream pair guides water smoothly to the crest. The downstream pair lets it spread out gently. All of them hold the bank soil.',
-   like:'Open arms, or a funnel guiding water into a bottle.',
-   size:'About 15 m long, at 45 degrees. The top slopes down to meet the bank.',
-   miss:'Water swirls at the sharp corners and eats away the bank.', flow:'guide', gone:'swirl' },
- { id:'flank-bund', name:'Flank bund', cam:[62,42,34,104,2,3], h:2.75, parts:['bund','revetment'], label:['Flank bund',[106,0.2,6.75]], label2:['Stone revetment',[108,5.2,5]],
-   what:'A bank of pressed earth going from the abutment to higher ground. Stones cover its water side. That stone layer is called revetment.',
-   job:'In a flood, water rises above the natural bank. The bund stops it from going around the dam.',
-   like:'The raised edge around a paddy field.',
-   size:'The top is 3.65 m above the bank, with slopes of 2 to 1. Only the first 25 m is shown. A real bund must continue to ground that is higher than the flood.',
+ { id:'wing-walls', name:'Wing walls', cam:[44,-42,34,91,-10,1], h:0.5, parts:['wing'], label:['Downstream wing wall',[90,-23.5,4]], label2:['Upstream wing wall',[90,7.3,6]],
+   what:'The abutment wall continued in the same straight line, both upstream and downstream.',
+   job:'They keep the water in a straight path to the crest and away from it, and they hold the bank soil beside the stone pitching.',
+   like:'The two side walls of a corridor. People walk straight through and do not push against the rooms.',
+   size:'With the abutment, they make one straight wall 37.6 m long on each bank.',
+   miss:'Water swirls against bare soil just before and after the dam, and eats away the bank.', flow:'guide', gone:'swirl' },
+ { id:'return-walls', name:'Return walls', cam:[58,44,44,96,-6,1.5], h:0.5, parts:['return'], label:['Upstream return wall',[98,9.6,5.6]], label2:['Downstream return wall',[97,-27.5,4.6]],
+   what:'Walls that turn at 90 degrees from the ends of the wing walls and go into the bank. With the abutment and wings they form a rectangular box, open at the back and filled with earth.',
+   job:'They lock the dam into the bank and stop water from getting behind the walls.',
+   like:'The side flaps of a carton. They close the corners, so nothing slips in behind.',
+   size:'16 m into the bank upstream and 11.5 m downstream. These lengths are trial sizes.',
+   miss:'Water finds a way behind the wall, washes out the earth filling, and the wall can fall.', gone:'behind' },
+ { id:'flank-bund', name:'Flank bund and revetment', cam:[48,58,38,101,14,2.5], h:2.75, parts:['bund','revetment'], label:['Flank bund',[105.7,24,6.75]], label2:['Stone revetment',[97,16,3.6]],
+   what:'A raised bank of pressed earth running along the stream, upstream and downstream of the walls. Stones cover its stream side. That stone layer is called revetment.',
+   job:'In a flood, water rises above the natural bank. The bund keeps it inside the stream. The stones take the rubbing of the water, so the earth is not washed away.',
+   like:'The raised edge around a paddy field, with stones laid on the wet side.',
+   size:'3 m wide on top, with slopes of 2 to 1. The stone layer is 0.3 m thick. Only the first 20 m on each side is shown. A real bund must continue to ground that is higher than the flood.',
    miss:'Floodwater goes over the bank and cuts a new path beside the dam.', gone:'outflank' },
- { id:'small-parts', name:'Weep holes and railings', cam:[62,-31,9,90,-10,2.6], h:0, parts:['weep','railing'], label:['Weep holes',[90,-12.5,1.3]], label2:['Railing',[90,-13,5.6]],
+ { id:'small-parts', name:'Weep holes and railings', cam:[60,-34,9,90,-13,2.6], h:0, parts:['weep','railing'], label:['Weep holes',[90,-15.5,1.3]], label2:['Railing',[90,-18,5.6]],
    what:'Weep holes are small pipes through the abutment. Railings stand along the top of the walls.',
    job:'Rain makes the soil behind the wall wet and heavy. Weep holes let that water out, which reduces the push on the wall. Railings are meant to reduce falls from the top.',
    like:'The hole at the bottom of a flower pot. Extra water drains out.',
    size:'12 holes in each abutment, 150 mm wide. A stone filter is needed behind them, so that only water comes out and the soil stays.',
    miss:'Trapped water pushes the wall towards the stream and can tilt it.' },
- { id:'flood', name:'What happens in a flood', cam:[56,-34,17,0,-3,1.6], cut:true, h:2.75, parts:[], slider:true, flow:'over', levels:true,
+ { id:'flood', name:'What happens in a flood', cam:[62,-36,19,0,-1,1.4], cut:true, h:2.75, parts:[], slider:true, flow:'over', levels:true,
    what:'In a flood, water stands high above the crest and pours over the whole length. Move the slider to see it.',
    job:'The gap between the flood water and the top of the bund is called free board. It is spare height, kept for waves and for a flood bigger than expected.',
    like:'You never fill a glass right to the brim. The empty part at the top is the free board.' },
- { id:'recap', name:'Remember this', cam:[196,-104,66,18,0,-2], h:0.5, parts:[], recap:true, flow:'' }
+ { id:'recap', name:'Remember this', cam:[208,-128,84,20,-6,-3], h:0.5, parts:[], recap:true, flow:'' }
 ];
 
 /* ---------- scene ---------- */
@@ -4682,9 +4691,10 @@ const along = (x0,x1,poly) => [poly.map(p=>[x0,p[0],p[1]]), poly.map(p=>[x1,p[0]
 const flat = (poly,z0,z1) => [poly.map(p=>[p[0],p[1],z0]), poly.map(p=>[p[0],p[1],z1])];
 const F = SIZE.half, C = SIZE.crest;
 
-add('ground', M.soil, along(0,F,[[20,-4.5],[20,0],[9.6,0],[9.6,-1.4],[9,-1.4],[9,-.6],[1.5,-.6],[1.5,-3],[.9,-3],[.9,-2.3],[-8,-2.3],[-8,-2.1],[-11.5,-2.1],[-11.5,-1.9],[-14.5,-1.9],[-14.5,-1.75],[-18.4,-1.75],[-18.4,-3],[-19,-3],[-19,-.9],[-27,-.9],[-27,-1.8],[-28,-1.8],[-28,0],[-36,0],[-36,-4.5]]));
-add('ground', M.grass, [20,-36].map(y=>[[F,y,-4.5],[116,y,-4.5],[116,y,3.1],[100.65,y,3.1],[96,y,0],[F,y,0]]));
-add('ground', M.grass, flat([[F+.02,5],[100.65,15.65],[108,15.65],[108,-29.65],[100.65,-29.65],[F+.02,-19]],-3,3.1), false);
+add('ground', M.soil, along(0,F,[[30,-4.5],[30,0],[9.6,0],[9.6,-1.4],[9,-1.4],[9,-.6],[1.5,-.6],[1.5,-3],[.9,-3],[.9,-2.3],[-8,-2.3],[-8,-2.1],[-11.5,-2.1],[-11.5,-1.9],[-14.5,-1.9],[-14.5,-1.75],[-18.4,-1.75],[-18.4,-3],[-19,-3],[-19,-.9],[-27,-.9],[-27,-1.8],[-28,-1.8],[-28,0],[-48,0],[-48,-4.5]]));
+add('ground', M.soil, [30,-48].map(y=>[[F,y,-4.5],[116,y,-4.5],[116,y,3.08],[F+6.87,y,3.08],[F+.67,y,0],[F,y,0]]));
+add('ground', M.grass, flat([[F+6.9,30],[116,30],[116,-48],[F+6.9,-48]],3,3.1), false);
+add('ground', M.soil, flat([[F+.02,9.5],[F+12,9.5],[F+12,-27.9],[F+.02,-27.9]],-3,3.1), false);
 add('body', M.concrete, along(0,F,[[1.5,C-.02],[0,C-.02],[-4,-.82],[-4.8,-.82],[-4.8,-2.3],[1.5,-2.3]]));
 add('crest', M.concrete, along(0,F,[[1.51,C],[0,C],[0,C-.16],[1.51,C-.16]]), false);
 add('glacis', M.concrete, along(0,F,[[0,C],[-4,-.8],[-4,-.98],[0,C-.2]]), false);
@@ -4692,36 +4702,50 @@ add('cutoff', M.concrete, along(0,F,[[1.5,-2.3],[.9,-2.3],[.9,-3],[1.5,-3]]));
 add('cutoff', M.concrete, along(0,F,[[-18.4,-1.75],[-19,-1.75],[-19,-3],[-18.4,-3]]));
 add('cistern', M.concrete2, along(0,F,[[-4.8,-.8],[-17.2,-.8],[-17.2,-1.75],[-14.5,-1.75],[-14.5,-1.9],[-11.5,-1.9],[-11.5,-2.1],[-8,-2.1],[-8,-2.3],[-4.8,-2.3]]));
 add('sill', M.concrete2, along(0,F,[[-17.2,-.8],[-18,0],[-19,0],[-19,-1.75],[-17.2,-1.75]]));
-add('pitching', M.stone, flat([[0,1.5],[F,1.5],[F,5],[F+4.6,9.6],[0,9.6]],-.6,.03));
-add('pitching', M.stone, along(0,F+4,[[9.6,-.55],[9,-.55],[9,-1.4],[9.6,-1.4]]), false);
-add('pitching', M.stone, flat([[0,-19],[F,-19],[F+6,-25],[F+6,-28],[0,-28]],-.9,.03));
-add('pitching', M.stone, along(0,F+6,[[-27,-.85],[-28,-.85],[-28,-1.8],[-27,-1.8]]), false);
-const wallAt = (y,t) => [[F,y,-2.3],[F+7,y,-2.3],[F+7,y,-1.2],[F+5.6,y,-1.2],[F+.9+(6.75-t)*4.7/7.95,y,t],[F,y,t]];
-add('abutment', M.concrete, [wallAt(5,6.75),wallAt(-2.5,6.75),wallAt(-6.8,4.6),wallAt(-19,4.6)]);
-const q = Math.SQRT1_2;
-const wing = (ox,oy,dir,P) => P.map(p=>[ox+p[0]*q, oy+p[0]*q*dir, p[1]]);
-add('wing', M.concrete, [wing(F,5,-1,[[0,-2.3],[0,6.75],[.9,6.75],[6.5,-2.3]]), wing(F+10.65,15.65,-1,[[0,-2.3],[0,3.4],[.6,3.4],[4.6,-2.3]])]);
-add('wing', M.concrete, [wing(F,-19,1,[[0,-2.3],[0,4.6],[.9,4.6],[6.5,-2.3]]), wing(F+10.65,-29.65,1,[[0,-2.3],[0,3.4],[.6,3.4],[4.6,-2.3]])]);
-const clip = x => { const y=Math.min(8.629,x-F+5); return [y, Math.min(6.75,6.75-(y-1.329)/2)]; };
-const bundAt = x => { const [y,z]=clip(x); return [[x,y,3.1],[x,y,z],[x,1.329,6.75],[x,-1,6.75],[x,-8.3,3.1]]; };
-add('bund', M.grass, [F+.9,F+3.629,116].map(bundAt));
-add('revetment', M.stone, [F+.9,F+3.629,116].map(x=>{const [y,z]=clip(x);return [[x,y,z],[x,y,z+.33],[x,1.99,6.75],[x,1.329,6.75]];}));
+add('pitching', M.stone, flat([[0,1.5],[F,1.5],[F,9.6],[0,9.6]],-.6,.03));
+add('pitching', M.stone, along(0,F,[[9.6,-.55],[9,-.55],[9,-1.4],[9.6,-1.4]]), false);
+add('pitching', M.stone, flat([[0,-19],[F,-19],[F,-28],[0,-28]],-.9,.03));
+add('pitching', M.stone, along(0,F,[[-27,-.85],[-28,-.85],[-28,-1.8],[-27,-1.8]]), false);
+/* walls: abutment and wings in one straight line along the stream, returns at 90 degrees into the bank */
+const high = (y,t) => [[F,y,-2.3],[F+7,y,-2.3],[F+7,y,-1.2],[F+5.6,y,-1.2],[F+.9+(6.75-t)*4.7/7.95,y,t],[F,y,t]];
+const low = y => [[F,y,-2.3],[F+6.2,y,-2.3],[F+6.2,y,-1.2],[F+4.9,y,-1.2],[F+.9,y,4.6],[F,y,4.6]];
+add('abutment', M.concrete, [high(5,6.75),high(-2.5,6.75),high(-6.8,4.6)]);
+add('abutment', M.concrete, [low(-6.8),low(-19)]);
+add('wing', M.concrete, [high(9.6,6.75),high(5,6.75)]);
+add('wing', M.concrete, [low(-19),low(-28)]);
+add('return', M.concrete, along(F+.9,F+8,[[9.6,-2.3],[2.6,-2.3],[2.6,-1.2],[4,-1.2],[8.7,6.75],[9.6,6.75]]));
+add('return', M.concrete, along(F+8,F+16,[[9.6,0],[5.6,0],[5.6,1],[8.7,6.75],[9.6,6.75]]));
+add('return', M.concrete, along(F+.9,F+6.5,[[-28,-2.3],[-28,4.6],[-27.1,4.6],[-23.1,-1.2],[-21.8,-1.2],[-21.8,-2.3]]));
+add('return', M.concrete, along(F+6.5,F+11.5,[[-28,0],[-28,4.6],[-27.1,4.6],[-25,.8],[-25,0]]));
+/* bunds along the banks, and the earth filling between the returns */
+const bundAt = (y,n0,n1,t) => [[F+n0,y,3.05],[F+n1,y,t],[F+2*t+3,y,t],[F+2*t+3+2*(t-3.05),y,3.05]];
+add('bund', M.grass, [30,9.6].map(y=>bundAt(y,6.87,14.17,6.75)));
+add('fill', M.grass, [9.6,8.7].map(y=>bundAt(y,16,16,6.75)));
+add('fill', M.grass, [8.7,-2.5].map(y=>bundAt(y,.9,.9,6.75)));
+add('fill', M.grass, [bundAt(-2.5,.9,.9,6.75),bundAt(-6.8,.9,.9,4.6)]);
+add('fill', M.grass, [-6.8,-27.1].map(y=>bundAt(y,.9,.9,4.6)));
+add('fill', M.grass, [-27.1,-28].map(y=>bundAt(y,11.5,11.5,4.6)));
+add('bund', M.grass, [-28,-48].map(y=>bundAt(y,6.87,9.87,4.6)));
+/* stone revetment on the stream side of the banks and bunds */
+const layer = (y,t) => [[F,y,-1],[F,y,0],[F+2*t,y,t],[F+2*t+.67,y,t],[F+.67,y,0],[F+.67,y,-1]];
+add('revetment', M.stone, [30,9.6].map(y=>layer(y,6.75)));
+add('revetment', M.stone, [-28,-48].map(y=>layer(y,4.6)));
 
 /* railings, weep holes, a person for scale, and trees */
 const rod = (a,b,r) => { const v=new T.Vector3().subVectors(b,a), m=new T.Mesh(new T.CylinderGeometry(r,r,v.length(),7),M.steel.clone()); m.position.copy(a).addScaledVector(v,.5); m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize()); m.castShadow=true; return m; };
 for (const s of [1,-1]) {
   const keep=(m,name)=>{ m.userData.part=name; sides[s].add(m); (parts[name]=parts[name]||[]).push(m); clickable.push(m); };
-  const path=[[100.6,15.4,3.4],[90.15,4.95,6.75],[90.15,-2.5,6.75],[90.15,-6.8,4.6],[90.15,-18.95,4.6],[100.6,-29.4,3.4]].map(p=>new T.Vector3(p[0]*s,p[1],p[2]));
+  const path=[[102.5,9.45,6.75],[90.15,9.45,6.75],[90.15,-2.5,6.75],[90.15,-6.8,4.6],[90.15,-27.85,4.6],[98.2,-27.85,4.6]].map(p=>new T.Vector3(p[0]*s,p[1],p[2]));
   for (let i=0;i<5;i++){ const a=path[i],b=path[i+1],n=Math.max(1,Math.round(a.distanceTo(b)/2));
     for(const h of [.4,.75,1.1]) keep(rod(a.clone().setZ(a.z+h),b.clone().setZ(b.z+h),.035),'railing');
     for(let k=0;k<=n;k++){ const p=a.clone().lerp(b,k/n); keep(rod(p,p.clone().setZ(p.z+1.1),.045),'railing'); } }
-  for (let i=0;i<6;i++) for (let j=0;j<2;j++){ const m=new T.Mesh(new T.CircleGeometry(.12,16),M.dark.clone()); m.position.set((F-.02)*s,-12.5+(i-2.5)*2.4,.6+j*1.4); m.rotation.y=Math.PI/2; keep(m,'weep'); }
+  for (let i=0;i<6;i++) for (let j=0;j<2;j++){ const m=new T.Mesh(new T.CircleGeometry(.12,16),M.dark.clone()); m.position.set((F-.02)*s,-15.5+(i-2.5)*2.4,.6+j*1.4); m.rotation.y=Math.PI/2; keep(m,'weep'); }
 }
 function person(x,y,z){ const g=new T.Group(), c=new T.MeshStandardMaterial({color:'#7a2f45'}), k=new T.MeshStandardMaterial({color:'#6b4630'});
   const b=new T.Mesh(new T.CylinderGeometry(.17,.24,1.35,10),c); b.rotation.x=Math.PI/2; b.position.z=.68; const h=new T.Mesh(new T.SphereGeometry(.15,12,10),k); h.position.z=1.52;
   g.add(b,h); g.position.set(x,y,z); g.traverse(o=>o.castShadow=true); sides[x>0?1:-1].add(g); return g; }
-person(110,-.2,6.75); person(-109,-.2,6.75);
-[[104,-20,1.1],[111,-27,1.4],[107,-33,1],[113,-14,1],[111,15,1.2],[105,18.5,.9]].forEach(([x,y,k],i)=>{ for(const s of [1,-1]){ if((i+s)%3===0) continue;
+parts.person=[person(105.7,19,6.75),person(-105.7,19,6.75)];
+[[110,-15,1.2],[112.5,-25,1.4],[109,-34,1],[113,-43,1.2],[108.5,-45,.9]].forEach(([x,y,k],i)=>{ for(const s of [1,-1]){ if((i+s)%3===0) continue;
   const g=new T.Group(), t=new T.Mesh(new T.CylinderGeometry(.16,.24,2.4,7),new T.MeshStandardMaterial({color:'#6d5539'})); t.rotation.x=Math.PI/2; t.position.z=1.2; g.add(t);
   [[0,0,3.6,1.7],[.9,.4,3.1,1.2],[-.8,-.5,3.2,1.25]].forEach(a=>{const f=new T.Mesh(new T.SphereGeometry(a[3],9,7),new T.MeshStandardMaterial({color:i%2?'#6d8749':'#5f7a45',flatShading:true})); f.position.set(a[0],a[1],a[2]); g.add(f);});
   g.position.set(x*s,y,3.05); g.scale.setScalar(k); g.traverse(o=>o.castShadow=true); sides[s].add(g); } });
@@ -4730,15 +4754,15 @@ person(110,-.2,6.75); person(-109,-.2,6.75);
 const discharge = H => H>0 ? 1.705*2*F*Math.pow(H,1.5) : 0;
 const tail = H => H>0 ? Math.max(.12,3.1*Math.pow(discharge(H)/1401,.6)) : 0;
 const lerpAt = (P,y) => { for(let i=0;i+1<P.length;i++) if(y<=P[i][0]&&y>=P[i+1][0]){ const w=(P[i][0]-y)/((P[i][0]-P[i+1][0])||1); return P[i][1]+(P[i+1][1]-P[i][1])*w; } return P[P.length-1][1]; };
-const BED = [[20,0],[1.51,0],[1.5,C],[0,C],[-4,-.8],[-17.2,-.8],[-18,0],[-36,0]];
+const BED = [[30,0],[1.51,0],[1.5,C],[0,C],[-4,-.8],[-17.2,-.8],[-18,0],[-48,0]];
 function surface(H, noWall) {
-  if (noWall) return [[20,.45],[-36,.35]];
-  const U=C+H; if (H<=0) return [[20,U],[1.5,U],[1.49,C-.05],[0,C-.05],[-3.03,-.02],[-18,-.02],[-18.1,-.06],[-36,-.06]];
+  if (noWall) return [[30,.45],[-48,.35]];
+  const U=C+H; if (H<=0) return [[30,U],[1.5,U],[1.49,C-.05],[0,C-.05],[-3.03,-.02],[-18,-.02],[-18.1,-.06],[-48,-.06]];
   const t=tail(H), toe=Math.min(-.8+.32*H,t);
-  return [[20,U],[5,U],[1.5,C+.92*H],[0,C+.67*H],[-2,.85+.42*H],[-4.4,toe],[-6,toe+.08],[-9,toe+(t-toe)*.65],[-12.5,t+.04],[-16,t],[-36,t]];
+  return [[30,U],[5,U],[1.5,C+.92*H],[0,C+.67*H],[-2,.85+.42*H],[-4.4,toe],[-6,toe+.08],[-9,toe+(t-toe)*.65],[-12.5,t+.04],[-16,t],[-48,t]];
 }
-const YS=[]; for(let y=20;y>=-36;y-=.5) YS.push(y); YS.push(1.49,-.01,-3.03); YS.sort((a,b)=>b-a);
-const waterMat = new T.MeshStandardMaterial({ color:'#3f8f97', transparent:true, opacity:.74, roughness:.16, side:T.DoubleSide, depthWrite:false });
+const YS=[]; for(let y=30;y>=-48;y-=.5) YS.push(y); YS.push(1.49,-.01,-3.03); YS.sort((a,b)=>b-a);
+const waterMat = new T.MeshStandardMaterial({ color:'#3f8f97', transparent:true, opacity:.74, roughness:.38, side:T.DoubleSide, depthWrite:false });
 const waterCut = new T.MeshBasicMaterial({ color:'#5fa9ae', transparent:true, opacity:.62, side:T.DoubleSide, depthWrite:false });
 const strips={}, wides={}; let cutFace;
 for (const s of [1,-1]) {
@@ -4747,11 +4771,11 @@ for (const s of [1,-1]) {
 }
 { const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array((YS.length-1)*18),3)); cutFace=new T.Mesh(g,waterCut); cutFace.frustumCulled=false; cutFace.renderOrder=3; scene.add(cutFace); }
 function setWater(H,noWall) {
-  const S=surface(H,noWall), bed=noWall?[[20,0],[-36,0]]:BED, w=YS.map(y=>lerpAt(S,y)), b=YS.map(y=>lerpAt(bed,y));
+  const S=surface(H,noWall), bed=noWall?[[30,0],[-48,0]]:BED, w=YS.map(y=>lerpAt(S,y)), b=YS.map(y=>lerpAt(bed,y));
   for (const s of [1,-1]) {
     const a=strips[s].geometry.attributes.position.array; let i=0; const put=(x,y,z)=>{a[i++]=x*s;a[i++]=y;a[i++]=z;};
     for(let k=0;k+1<YS.length;k++){ put(0,YS[k],w[k]);put(F,YS[k],w[k]);put(F,YS[k+1],w[k+1]);put(0,YS[k],w[k]);put(F,YS[k+1],w[k+1]);put(0,YS[k+1],w[k+1]); }
-    [[20,5,w[0]],[-19,-36,w[w.length-1]]].forEach(([y0,y1,z],j)=>{ const p=wides[s][j].geometry.attributes.position.array; [[F,y0],[116,y0],[116,y1],[F,y0],[116,y1],[F,y1]].forEach((v,k)=>{p[k*3]=v[0]*s;p[k*3+1]=v[1];p[k*3+2]=z;}); });
+    [[30,9.6,w[0]],[-28,-48,w[w.length-1]]].forEach(([y0,y1,z],j)=>{ const p=wides[s][j].geometry.attributes.position.array; [[F,y0],[116,y0],[116,y1],[F,y0],[116,y1],[F,y1]].forEach((v,k)=>{p[k*3]=v[0]*s;p[k*3+1]=v[1];p[k*3+2]=z;}); });
     [strips[s],...wides[s]].forEach(m=>{m.geometry.attributes.position.needsUpdate=true;m.geometry.computeVertexNormals();});
   }
   const c=cutFace.geometry.attributes.position.array; let i=0; const put=(y,z)=>{c[i++]=.03;c[i++]=y;c[i++]=z;};
@@ -4778,7 +4802,7 @@ function setFlow(o) {
 }
 const across=(list,f)=>list.map(f);
 function flowFor(kind,H) {
-  const S=surface(H), top=(x)=>[12,6,2.5,.5,-1,-2.5,-4.4,-7,-10,-14,-18,-24,-33].map(y=>[x,y,lerpAt(S,y)-.05*Math.max(.4,H)+.06]);
+  const S=surface(H), top=(x)=>[20,10,2.5,.5,-1,-2.5,-4.4,-7,-10,-14,-18,-26,-42].map(y=>[x,y,lerpAt(S,y)-.05*Math.max(.4,H)+.06]);
   switch(kind){
     case 'over': return { paths:across([.12,-3,-7,-12,-18,-25,-33],top), color:'#ffffff', n:26, r:.075, speed:.16 };
     case 'seep': return { paths:[[[.12,5,-.2],[.12,3.4,-1.5],[.12,2,-3],[.12,1.2,-3.45],[.12,.2,-3.1],[.12,-1.5,-2.75],[.12,-8,-2.65],[.12,-14,-2.5],[.12,-17.2,-3.1],[.12,-18.7,-3.45],[.12,-19.9,-3],[.12,-21,-1.2]]], color:'#1d5fa8', n:44, r:.11, speed:.045, line:.045 };
@@ -4789,27 +4813,28 @@ function flowFor(kind,H) {
       hole:[[-2.6,-2.3],[-4.8,-2.3],[-4.8,-.8],[-17.2,-.8],[-17.2,-1.9],[-14,-2.9],[-11,-3.8],[-8,-4.1],[-5,-3.7]], holeColor:'#6fa3a3' };
     case 'bedscour': return { paths:across([.12,-5,-11,-18],x=>[[x,-12,.9],[x,-17,.8],[x,-19.5,.2],[x,-22,-1.3],[x,-25,-1.6],[x,-29,-.4],[x,-34,.4]]), color:'#ffffff', n:26, r:.09, speed:.2,
       hole:[[-17.4,-1.75],[-19,-1.75],[-19,0],[-32,0],[-30,-1],[-27,-2.6],[-23,-3.4],[-20,-3.2]], holeColor:'#6fa3a3' };
-    case 'aroundwall': return { paths:across([92,94,96.5],x=>[[70+(x-92)*3,17,3.4],[84+(x-92)*2,11,3.4],[x,4,3.4],[x+1,-5,3.3],[x,-15,3.2],[x-4,-26,2.4],[x-8,-35,.9]]), color:'#ffffff', n:50, r:.22, speed:.13, line:.07, front:true };
-    case 'guide': return { paths:across([0,1,2],i=>[[99-i*5,19,3.15],[95-i*4,12.5,3.15],[88.6-i*3,5,3.15],[88-i*3,1.5,3.05],[87.6-i*3,-1.5,1.9],[87.6-i*3,-5,.2],[88-i*3,-18,1.2],[93-i*4,-27,1.2],[97-i*5,-35,1.2]]), color:'#ffffff', n:40, r:.2, speed:.1, line:.05 };
-    case 'swirl': { const ring=(cx,cy,r,z)=>Array.from({length:26},(_,k)=>[cx+Math.cos(k/8*6.283)*r*(1-k/60),cy+Math.sin(k/8*6.283)*r*(1-k/60),z]); return { paths:[ring(92.5,8.5,3,3.3),ring(93,-22.5,3.2,3.3)], color:'#ffffff', n:70, r:.2, speed:.14, line:.06 }; }
-    case 'outflank': return { paths:across([97,102,107,112],x=>[[x-5,19,5.45],[x-1,11,5.4],[x,4,5.2],[x,-4,4.4],[x-1,-12,3.7],[x-4,-24,3.5],[x-9,-35,3.3]]), color:'#ffffff', n:40, r:.24, speed:.12, line:.07 };
+    case 'aroundwall': return { paths:across([0,1,2],i=>[[72+i*3,15,3],[84+i*2,8,3],[91.5+i*1.6,3,3],[93+i*2,-4,2.7],[92.5+i*1.8,-12,2.1],[89+i,-19,1.4],[84,-30,1],[78,-42,.9]]), color:'#ffffff', n:50, r:.2, speed:.13, line:.06, front:true };
+    case 'guide': return { paths:across([0,1,2],i=>[[88.6-i*3,28,3.12],[88.6-i*3,12,3.12],[88.6-i*3,2,3.05],[88.6-i*3,-1.5,1.9],[88.6-i*3,-5,.2],[88.6-i*3,-18,1.2],[88.6-i*3,-32,1.2],[88.6-i*3,-46,1.2]]), color:'#ffffff', n:40, r:.18, speed:.1, line:.045 };
+    case 'swirl': { const ring=(cx,cy,r,z)=>Array.from({length:26},(_,k)=>[cx+Math.cos(k/8*6.283)*r*(1-k/60),cy+Math.sin(k/8*6.283)*r*(1-k/60),z]); return { paths:[ring(89.3,7.2,2.2,3.2),ring(88.6,-23.5,3.2,3.2)], color:'#ffffff', n:70, r:.18, speed:.14, line:.05, front:true }; }
+    case 'behind': return { paths:across([0,1,2],i=>[[88+i*3,27,3],[93+i*2,14,3],[95+i*2,6,3],[95.5+i*2,-8,2.6],[95+i*2,-20,2],[92+i*2,-31,1.5],[86,-44,1]]), color:'#ffffff', n:50, r:.2, speed:.11, line:.06, front:true };
+    case 'outflank': return { paths:across([107.5,109.5,111.5,113.5],x=>[[x-8,28,5.45],[x-2,18,5.4],[x,7,5.2],[x,-6,4.5],[x-1,-20,3.8],[x-5,-34,3.5],[x-11,-46,3.2]]), color:'#ffffff', n:40, r:.24, speed:.12, line:.07 };
   }
 }
-const HIDE = { nowall:['body','crest','glacis'], piping:['cutoff'], scour:['cistern'], bedscour:['pitching'], aroundwall:['abutment','weep','railing'], swirl:['wing','railing'], outflank:['bund','revetment'] };
+const HIDE = { nowall:['body','crest','glacis'], piping:['cutoff'], scour:['cistern'], bedscour:['pitching'], aroundwall:['abutment','weep','railing'], swirl:['wing','railing'], behind:['return','railing'], outflank:['person','bund','fill','revetment'] };
 
 /* ---------- state ---------- */
 let at=0, cut=false, H=0, gone=false, fly=null;
 const labels=[$('l1'),$('l2')], labelAt=[null,null], levelEls=[];
 const levelSpots=[['Top of bund',()=>6.75],['Flood level',()=>C+Math.max(0,H)],['Crest',()=>C],['Stream bed',()=>0],['Cistern floor',()=>-.8]];
-const levelY=[2,14,.75,-22,-10.5];
+const levelY=[2,17,.75,-22,-10.5];
 levelSpots.forEach(()=>{const e=document.createElement('div'); e.className='level'; stage.appendChild(e); levelEls.push(e);});
 const bundLine=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:'#c2402a',side:T.DoubleSide}));
-bundLine.geometry.setAttribute('position',new T.Float32BufferAttribute([.1,20,6.71,.1,1,6.71,.1,1,6.79,.1,20,6.71,.1,1,6.79,.1,20,6.79],3)); scene.add(bundLine);
+bundLine.geometry.setAttribute('position',new T.Float32BufferAttribute([.1,30,6.71,.1,1,6.71,.1,1,6.79,.1,30,6.71,.1,1,6.79,.1,30,6.79],3)); scene.add(bundLine);
 
 function paint() {
   const st=STEPS[at], off=gone?HIDE[st.gone]:[];
   sides[1].visible=!cut; cutFace.visible=cut;
-  for (const n in parts) parts[n].forEach(m=>{ m.visible=!off.includes(n); const on=st.parts.includes(n);
+  for (const n in parts) parts[n].forEach(m=>{ m.visible=!off.includes(n); const on=st.parts.includes(n); if(!m.material) return;
     if(m.material.map!==undefined){ m.material.color.set(on?lit:(n==='railing'?'#7d8b8f':n==='weep'?'#2a2a26':'#ffffff')); if(m.material.emissive){ m.material.emissive.set(on?lit:'#000'); m.material.emissiveIntensity=on?.28:0; } } });
   setWater(H, gone&&st.gone==='nowall');
   setFlow(gone?flowFor(st.gone,H):(H>0||st.flow==='seep')?(st.flow&&flowFor(st.flow,H)):null);
@@ -4875,7 +4900,7 @@ if (renderer) {
   canvas.addEventListener('pointerup',e=>{ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return; const r=canvas.getBoundingClientRect();
     ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);
     const hit=ray.intersectObjects(clickable.filter(m=>m.visible&&m.parent.visible),false)[0], n=hit&&hit.object.userData.part; if(!n||n==='ground') return;
-    const order={crest:'crest',glacis:'sloping-face',body:'body-wall',cutoff:'cut-off',cistern:'cistern',sill:'end-sill',pitching:'pitching',abutment:'abutment',wing:'wing-walls',bund:'flank-bund',revetment:'flank-bund',weep:'small-parts',railing:'small-parts'};
+    const order={crest:'crest',glacis:'sloping-face',body:'body-wall',cutoff:'cut-off',cistern:'cistern',sill:'end-sill',pitching:'pitching',abutment:'abutment',wing:'wing-walls',return:'return-walls',fill:'return-walls',bund:'flank-bund',revetment:'flank-bund',weep:'small-parts',railing:'small-parts'};
     go(STEPS.findIndex(s=>s.id===order[n])); });
   size(); go(find(),true); (function loop(ms){ requestAnimationFrame(loop); if(!window.__hold) frame(ms); })(0); window.__frame=frame;
 } else go(find(),true);
